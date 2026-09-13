@@ -628,10 +628,10 @@ const UPGRADE_DEFINITIONS = [
     category: "business",
     name: "Sponsored",
     icon: "💵",
-    basePrice: 150000000,
-    priceMultiplier: 1.9,
+    basePrice: 1000,
+    priceMultiplier: 1.5,
     maxLevel: 15,
-    incomePerLevel: 500000,
+    incomePerLevel: 50000000000,
   },
 ];
 
