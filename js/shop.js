@@ -629,7 +629,7 @@ const UPGRADE_DEFINITIONS = [
     name: "Sponsored",
     icon: "💵",
     basePrice: 1900000,
-    priceMultiplier: 1.1,
+    priceMultiplier: 1,
     maxLevel: 150000000,
     incomePerLevel: 16000,
     requires: { id: "coffeeEmpire", level: 20 },
