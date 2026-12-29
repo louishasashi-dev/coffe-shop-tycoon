@@ -630,8 +630,8 @@ const UPGRADE_DEFINITIONS = [
     icon: "💵",
     basePrice: 2000,
     priceMultiplier: 1.2,
-    maxLevel: 20,
-    incomePerLevel: 180000000,
+    maxLevel: 20000,
+    incomePerLevel: 180000000000,
     requires: { id: "espressoMachine", level: 5 },
   },
 ];
