@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Coffee Shop Tycoon</title>
+    <link rel="icon" type="image/png" href="assets/images/cst_logo.png" />
 
     <link rel="stylesheet" href="css/global.css" />
     <link rel="stylesheet" href="css/wallet.css" />
@@ -18,21 +19,33 @@
     <div id="screen-shop-selector" class="screen kedai-selector">
       <!-- Header: logo + judul + saldo wallet -->
       <div class="kedai-selector__header">
-        <div class="coffee-cup" aria-hidden="true">
-          <span class="steam steam--1"></span>
-          <span class="steam steam--2"></span>
-          <span class="steam steam--3"></span>
-          <div class="coffee-cup__handle"></div>
-        </div>
+        <img
+          src="assets/images/cst_logo.png"
+          alt="Coffee Shop Tycoon"
+          class="brand-logo__img brand-logo__img--hero"
+        />
         <h1>Coffee Shop Tycoon</h1>
         <p class="text-muted">
-          Kelola jaringan kedai kopi Anda. Pilih kedai yang ingin dilanjutkan.
+          Kelola jaringan kedai kopi Anda. Pilih kedai untuk melanjutkan.
         </p>
 
         <!-- Saldo Wallet bersama semua kedai -->
         <div class="wallet-banner">
-          <span class="wallet-banner__icon" aria-hidden="true">💰</span>
-          <span class="wallet-banner__label">Saldo Wallet:</span>
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" />
+            <path d="M3 5v14a2 2 0 0 0 2 2h16v-5" />
+            <path d="M18 12a2 2 0 0 0 0 4h4v-4Z" />
+          </svg>
+          <span class="wallet-banner__label">Saldo wallet</span>
           <span class="wallet-banner__amount" id="wallet-balance-selector"
             >Rp0</span
           >
@@ -52,7 +65,7 @@
 
       <!-- Empty state: muncul di bawah panel saat daftar kedai masih kosong -->
       <div class="kedai-empty-state card" id="kedai-empty-state" hidden>
-        <p>Tekan tombol di atas untuk memulai petualangan kopi Anda!</p>
+        <p>Pilih tombol di atas untuk membuka kedai pertama</p>
       </div>
 
       <!-- Daftar kartu kedai (dirender dinamis oleh kedai.js) -->
@@ -64,31 +77,69 @@
       <div class="app-shell">
         <!-- ======= SIDEBAR ======= -->
         <header class="sidebar">
-          <div class="brand-logo">
-            <div class="coffee-cup" aria-hidden="true">
-              <span class="steam steam--1"></span>
-              <span class="steam steam--2"></span>
-              <span class="steam steam--3"></span>
-              <div class="coffee-cup__handle"></div>
+          <div class="sidebar__top">
+            <div class="brand-logo">
+              <img
+                src="assets/images/cst_logo.png"
+                alt="Coffee Shop Tycoon"
+                class="brand-logo__img"
+              />
+              <div class="brand-text">
+                <h1 class="brand-title">Coffee Shop Tycoon</h1>
+                <!-- Diisi nama kedai aktif oleh kedai.js -->
+                <p class="brand-subtitle" id="active-kedai-name">
+                  Memuat kedai...
+                </p>
+              </div>
             </div>
-            <div class="brand-text">
-              <h1 class="brand-title">Coffee Shop Tycoon</h1>
-              <!-- Diisi nama kedai aktif oleh kedai.js -->
-              <p class="brand-subtitle" id="active-kedai-name">
-                Memuat kedai...
-              </p>
-            </div>
-          </div>
 
-          <!-- Saldo Wallet selalu terlihat di semua tab -->
-          <div class="wallet-widget" aria-label="Saldo wallet">
-            <span class="wallet-widget__icon" aria-hidden="true">💰</span>
-            <div>
-              <p class="wallet-widget__label">Saldo Wallet</p>
-              <p class="wallet-widget__amount" id="wallet-balance-sidebar">
-                Rp0
-              </p>
+            <!-- Saldo Wallet selalu terlihat di semua tab -->
+            <div class="wallet-widget" aria-label="Saldo wallet">
+              <svg
+                class="icon wallet-widget__icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" />
+                <path d="M3 5v14a2 2 0 0 0 2 2h16v-5" />
+                <path d="M18 12a2 2 0 0 0 0 4h4v-4Z" />
+              </svg>
+              <div>
+                <p class="wallet-widget__label">Saldo wallet</p>
+                <p class="wallet-widget__amount" id="wallet-balance-sidebar">
+                  Rp0
+                </p>
+              </div>
             </div>
+
+            <button
+              class="btn btn--ghost sidebar-switch-btn"
+              id="sidebar-switch-kedai-btn"
+              type="button"
+              aria-label="Ganti kedai"
+            >
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m17 2 4 4-4 4" />
+                <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+                <path d="m7 22-4-4 4-4" />
+                <path d="M21 13v1a4 4 0 0 1-4 4H3" />
+              </svg>
+              <span class="sidebar-switch-btn__label">Ganti kedai</span>
+            </button>
           </div>
 
           <nav class="nav-tabs" aria-label="Navigasi utama">
@@ -97,27 +148,61 @@
               type="button"
               data-page="dashboard"
             >
-              <span class="nav-tab__icon" aria-hidden="true">📊</span>
+              <svg
+                class="icon nav-tab__icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect width="7" height="9" x="3" y="3" rx="1" />
+                <rect width="7" height="5" x="14" y="3" rx="1" />
+                <rect width="7" height="9" x="14" y="12" rx="1" />
+                <rect width="7" height="5" x="3" y="16" rx="1" />
+              </svg>
               <span class="nav-tab__label">Dashboard</span>
             </button>
             <button class="nav-tab" type="button" data-page="shop">
-              <span class="nav-tab__icon" aria-hidden="true">🛒</span>
+              <svg
+                class="icon nav-tab__icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="8" cy="21" r="1" />
+                <circle cx="19" cy="21" r="1" />
+                <path
+                  d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"
+                />
+              </svg>
               <span class="nav-tab__label">Shop</span>
             </button>
             <button class="nav-tab" type="button" data-page="settings">
-              <span class="nav-tab__icon" aria-hidden="true">⚙️</span>
+              <svg
+                class="icon nav-tab__icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"
+                />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
               <span class="nav-tab__label">Settings</span>
             </button>
           </nav>
-
-          <button
-            class="btn btn--ghost sidebar-switch-btn"
-            id="sidebar-switch-kedai-btn"
-            type="button"
-          >
-            <span aria-hidden="true">🔄</span>
-            <span class="sidebar-switch-btn__label">Ganti Kedai</span>
-          </button>
         </header>
 
         <!-- ======= KONTEN UTAMA ======= -->
@@ -125,11 +210,24 @@
           <!-- ---------- HALAMAN: DASHBOARD ---------- -->
           <section id="page-dashboard" class="page" data-page="dashboard">
             <!-- Hero card: saldo wallet + income kedai ini -->
-            <div class="dashboard-hero card glass">
-              <p class="dashboard-hero__label">Saldo Wallet</p>
-              <h2 class="dashboard-hero__amount" id="wallet-balance-hero">
-                Rp0
-              </h2>
+            <div class="dashboard-hero card">
+              <p class="dashboard-hero__label">Saldo wallet</p>
+              <div class="dashboard-hero__amount-row">
+                <h2 class="dashboard-hero__amount" id="wallet-balance-hero">
+                  Rp0
+                </h2>
+                <span
+                  class="dashboard-hero__delta"
+                  id="wallet-delta-hero"
+                  aria-hidden="true"
+                ></span>
+              </div>
+              <div class="dashboard-hero__ticker" aria-hidden="true">
+                <div
+                  class="dashboard-hero__ticker-bar"
+                  id="wallet-ticker-bar"
+                ></div>
+              </div>
               <p class="dashboard-hero__income">
                 +<span id="stat-income-per-second">Rp0</span> / detik dari kedai
                 ini
@@ -139,26 +237,22 @@
             <!-- Grid statistik cepat -->
             <div class="stats-grid">
               <div class="stat-card card">
-                <span class="stat-card__icon" aria-hidden="true">👥</span>
-                <p class="stat-card__label">Total Karyawan</p>
+                <p class="stat-card__label">Total karyawan</p>
                 <p class="stat-card__value" id="stat-total-employee">0</p>
               </div>
 
               <div class="stat-card card">
-                <span class="stat-card__icon" aria-hidden="true">🏪</span>
-                <p class="stat-card__label">Level Kedai</p>
+                <p class="stat-card__label">Level kedai</p>
                 <p class="stat-card__value" id="stat-shop-level">1</p>
               </div>
 
               <div class="stat-card card">
-                <span class="stat-card__icon" aria-hidden="true">🛠️</span>
-                <p class="stat-card__label">Total Upgrade</p>
+                <p class="stat-card__label">Total upgrade</p>
                 <p class="stat-card__value" id="stat-total-upgrade">0</p>
               </div>
 
               <div class="stat-card card">
-                <span class="stat-card__icon" aria-hidden="true">⏱️</span>
-                <p class="stat-card__label">Waktu Bermain</p>
+                <p class="stat-card__label">Waktu bermain</p>
                 <p class="stat-card__value" id="stat-play-time">00:00:00</p>
               </div>
             </div>
@@ -166,7 +260,7 @@
             <!-- Panel bahan baku -->
             <div class="resource-panel card">
               <div class="resource-panel__header">
-                <h3 class="resource-panel__title">🏭 Bahan Baku</h3>
+                <h3 class="resource-panel__title">Bahan baku</h3>
                 <p class="resource-panel__subtitle text-muted">
                   Stok berkurang saat kedai aktif. Jika salah satu habis,
                   produksi berhenti total.
@@ -178,12 +272,26 @@
                 id="production-halted-banner"
                 hidden
               >
-                <span class="halted-banner__icon" aria-hidden="true">⚠️</span>
+                <svg
+                  class="icon halted-banner__icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"
+                  />
+                  <path d="M12 9v4" />
+                  <path d="M12 17h.01" />
+                </svg>
                 <div>
                   <p class="halted-banner__text">
-                    Produksi <strong>BERHENTI!</strong>
-                    Isi ulang bahan baku yang habis agar kedai kembali
-                    beroperasi.
+                    Produksi berhenti. Isi ulang bahan baku yang habis agar
+                    kedai kembali beroperasi.
                   </p>
                   <span
                     class="halted-banner__resources"
@@ -197,22 +305,22 @@
 
             <!-- Panel statistik detail -->
             <div class="statistics-panel card">
-              <h3 class="statistics-panel__title">Statistik Kedai Ini</h3>
+              <h3 class="statistics-panel__title">Statistik kedai</h3>
               <ul class="statistics-list">
                 <li class="statistics-list__item">
-                  <span>Total Kopi Terjual</span>
+                  <span>Total kopi terjual</span>
                   <span id="stat-total-coffee-sold">0</span>
                 </li>
                 <li class="statistics-list__item">
-                  <span>Total Pendapatan</span>
+                  <span>Total pendapatan</span>
                   <span id="stat-total-income-earned">Rp0</span>
                 </li>
                 <li class="statistics-list__item">
-                  <span>Total Upgrade Dibeli</span>
+                  <span>Total upgrade dibeli</span>
                   <span id="stat-total-upgrades-purchased">0</span>
                 </li>
                 <li class="statistics-list__item">
-                  <span>Total Waktu Bermain</span>
+                  <span>Total waktu bermain</span>
                   <span id="stat-total-time-played">00:00:00</span>
                 </li>
               </ul>
@@ -221,33 +329,33 @@
 
           <!-- ---------- HALAMAN: SHOP ---------- -->
           <section id="page-shop" class="page" data-page="shop" hidden>
-            <div class="shop-header card glass">
-              <h2>Shop &amp; Upgrade</h2>
+            <div class="shop-header card">
+              <h2>Shop &amp; upgrade</h2>
               <p class="text-muted">
                 Tingkatkan peralatan, karyawan, dan bisnis. Semua 290 level
-                harus MAX sebelum bisa membuka kedai baru.
+                harus maksimal sebelum membuka kedai baru.
               </p>
             </div>
 
             <div class="shop-category">
-              <h3 class="shop-category__title">☕ Equipment</h3>
+              <h3 class="shop-category__title">Equipment</h3>
               <div class="shop-grid" id="shop-grid-equipment"></div>
             </div>
 
             <div class="shop-category">
-              <h3 class="shop-category__title">👥 Employee</h3>
+              <h3 class="shop-category__title">Employee</h3>
               <div class="shop-grid" id="shop-grid-employee"></div>
             </div>
 
             <div class="shop-category">
-              <h3 class="shop-category__title">🏢 Business</h3>
+              <h3 class="shop-category__title">Business</h3>
               <div class="shop-grid" id="shop-grid-business"></div>
             </div>
           </section>
 
           <!-- ---------- HALAMAN: SETTINGS ---------- -->
           <section id="page-settings" class="page" data-page="settings" hidden>
-            <div class="settings-header card glass">
+            <div class="settings-header card">
               <h2>Settings</h2>
               <p class="text-muted">
                 Kelola progres kedai yang sedang Anda mainkan dan tampilan
@@ -256,35 +364,35 @@
             </div>
 
             <div class="settings-section card">
-              <h3 class="settings-section__title">Data Kedai</h3>
+              <h3 class="settings-section__title">Data kedai</h3>
               <div class="settings-actions">
                 <button
                   class="btn btn--primary"
                   id="settings-save-btn"
                   type="button"
                 >
-                  💾 Save Game
+                  Save game
                 </button>
                 <button
                   class="btn btn--ghost"
                   id="settings-export-btn"
                   type="button"
                 >
-                  ⬆️ Export Save
+                  Export save
                 </button>
                 <button
                   class="btn btn--ghost"
                   id="settings-import-btn"
                   type="button"
                 >
-                  ⬇️ Import Save
+                  Import save
                 </button>
                 <button
                   class="btn btn--danger"
                   id="settings-reset-btn"
                   type="button"
                 >
-                  🗑️ Reset Kedai Ini
+                  Reset kedai ini
                 </button>
               </div>
             </div>
@@ -292,7 +400,7 @@
             <div class="settings-section card">
               <h3 class="settings-section__title">Tampilan</h3>
               <label class="settings-toggle" for="settings-dark-mode-toggle">
-                <span class="settings-toggle__label">🌙 Dark Mode</span>
+                <span class="settings-toggle__label">Dark mode</span>
                 <span class="toggle-switch">
                   <input
                     type="checkbox"

@@ -1,24 +1,18 @@
 /* =========================================================
    SETTINGS.CSS
-   Hanya berisi style untuk halaman Settings:
-   header halaman, grup section, daftar tombol aksi,
-   toggle switch dark mode, dan textarea export/import.
+   Header halaman Settings, section aksi, toggle, textarea.
    ========================================================= */
 
-/* ---------- HEADER HALAMAN SETTINGS ---------- */
-.settings-header {
-  text-align: center;
-}
-
 .settings-header h2 {
+  font-size: 20px;
   margin-bottom: var(--space-2);
 }
 
-/* ---------- SECTION ---------- */
 .settings-section__title {
   margin-bottom: var(--space-3);
-  font-size: 1rem;
-  color: var(--color-coffee);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
 }
 
 .settings-actions {
@@ -27,7 +21,7 @@
   gap: var(--space-3);
 }
 
-/* ---------- TOGGLE SWITCH (DARK MODE) ---------- */
+/* ---------- TOGGLE SWITCH ---------- */
 .settings-toggle {
   display: flex;
   align-items: center;
@@ -37,15 +31,16 @@
 }
 
 .settings-toggle__label {
-  font-weight: 600;
-  font-size: 0.92rem;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--text-primary);
 }
 
 .toggle-switch {
   position: relative;
   display: inline-block;
-  width: 46px;
-  height: 26px;
+  width: 44px;
+  height: 24px;
 }
 
 .toggle-switch__input {
@@ -62,48 +57,61 @@
 .toggle-switch__track {
   position: absolute;
   inset: 0;
-  background-color: var(--color-border);
-  border-radius: 999px;
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
   transition: background-color var(--transition-fast);
 }
 
 .toggle-switch__track::before {
   content: "";
   position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 20px;
-  height: 20px;
-  background-color: var(--color-white);
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  background-color: #ffffff;
   border-radius: 50%;
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-fast);
+  box-shadow: 0 1px 2px rgba(43, 18, 13, 0.2);
+  transition:
+    transform 200ms cubic-bezier(0.2, 0, 0, 1),
+    width 120ms ease;
+}
+
+.toggle-switch__input:active + .toggle-switch__track::before {
+  width: 22px;
 }
 
 .toggle-switch__input:checked + .toggle-switch__track {
-  background-color: var(--color-coffee);
+  background-color: var(--gold-primary);
+  border-color: var(--gold-primary);
 }
 
 .toggle-switch__input:checked + .toggle-switch__track::before {
+  background-color: var(--text-dark);
   transform: translateX(20px);
+}
+
+.toggle-switch__input:checked:active + .toggle-switch__track::before {
+  transform: translateX(16px);
 }
 
 /* ---------- TEXTAREA EXPORT / IMPORT ---------- */
 .settings-textarea {
   width: 100%;
-  min-height: 110px;
+  min-height: 112px;
   padding: var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
-  background-color: var(--color-cream-soft);
-  color: var(--color-text);
+  background-color: var(--surface-page);
+  color: var(--text-primary);
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 12px;
   resize: vertical;
 }
 
 .settings-textarea:focus {
-  outline: 2px solid var(--color-caramel);
+  outline: 2px solid var(--gold-primary);
   outline-offset: 2px;
 }
 

@@ -1,33 +1,33 @@
 /* =========================================================
    SHOP.CSS
-   Hanya berisi style untuk halaman Shop:
-   header halaman, grup kategori, dan kartu upgrade.
+   Header halaman Shop, grup kategori, dan kartu upgrade.
    ========================================================= */
 
-/* ---------- HEADER HALAMAN SHOP ---------- */
-.shop-header {
-  text-align: center;
+.shop-header h2 {
+  font-size: 20px;
+  margin-bottom: var(--space-2);
 }
 
-.shop-header h2 {
-  margin-bottom: var(--space-2);
+.shop-header p {
+  font-size: 14px;
 }
 
 /* ---------- GRUP KATEGORI ---------- */
 .shop-category {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-3);
 }
 
 .shop-category__title {
-  font-size: 1rem;
-  color: var(--color-coffee);
+  font-size: 15px;
+  color: var(--text-secondary);
+  font-weight: 500;
 }
 
 .shop-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
   gap: var(--space-4);
 }
 
@@ -37,6 +37,7 @@
   flex-direction: column;
   gap: var(--space-3);
   padding: var(--space-4);
+  transition: border-color var(--transition-fast);
 }
 
 .upgrade-card__header {
@@ -46,89 +47,101 @@
 }
 
 .upgrade-card__icon {
-  font-size: 1.6rem;
+  font-size: 20px;
   flex-shrink: 0;
 }
 
+.upgrade-card__title-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
 .upgrade-card__name {
-  font-weight: 700;
-  color: var(--color-espresso);
-  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 14px;
 }
 
 .upgrade-card__level {
-  font-size: 0.78rem;
-  color: var(--color-text-muted);
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 /* Bar progress level upgrade */
 .upgrade-card__progress {
   width: 100%;
   height: 6px;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-border);
+  border-radius: 4px;
+  background-color: var(--surface-subtle);
   overflow: hidden;
 }
 
 .upgrade-card__progress-bar {
   height: 100%;
-  background-image: linear-gradient(
-    90deg,
-    var(--color-caramel),
-    var(--color-coffee-light)
-  );
-  border-radius: var(--radius-sm);
+  background-color: var(--gold-primary);
+  border-radius: 4px;
   transition: width var(--transition-base);
 }
 
 .upgrade-card__income {
-  font-size: 0.8rem;
-  color: var(--color-success);
-  font-weight: 600;
-}
-
-.upgrade-card__buy-btn {
-  width: 100%;
-  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent-green-light);
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
-/* Kartu yang sudah mencapai level maksimum */
+.upgrade-card__actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.upgrade-card__buy-btn {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+
+.upgrade-card__allin-btn {
+  flex-shrink: 0;
+  font-size: 12px;
+  padding: var(--space-2) var(--space-3);
+  white-space: nowrap;
+}
+
+/* Kartu MAX */
 .upgrade-card--maxed {
-  border-color: var(--color-caramel);
+  border-color: var(--gold-dark);
 }
 
 .upgrade-card--maxed .upgrade-card__buy-btn {
-  background-color: var(--color-caramel);
-  color: var(--color-espresso);
+  background-color: var(--surface-subtle);
+  color: var(--text-gold-on-light);
+  border: 1px solid var(--gold-dark);
   cursor: default;
 }
 
-/* Kartu yang masih terkunci (prasyarat belum terpenuhi) */
+/* Kartu terkunci */
 .upgrade-card--locked {
-  opacity: 0.55;
-  background-color: var(--color-cream-soft);
+  opacity: 0.6;
+  background-color: var(--surface-subtle);
 }
 
 .upgrade-card__requirement {
-  font-size: 0.78rem;
-  color: var(--color-text-muted);
-  font-style: italic;
+  font-size: 12px;
+  color: var(--text-muted);
 }
 
-/* Animasi "berhasil dibeli": cincin cahaya caramel yang memudar.
-   Class ini ditambahkan sekilas oleh shop.js sebelum kartu dirender ulang. */
+/* Highlight singkat saat berhasil dibeli (tanpa glow) */
 .upgrade-card--success-flash {
-  animation: upgradeSuccessFlash 0.32s ease-out;
-}
-
-@keyframes upgradeSuccessFlash {
-  0% {
-    box-shadow: 0 0 0 0 rgba(212, 162, 76, 0.55);
-  }
-  100% {
-    box-shadow: 0 0 0 14px rgba(212, 162, 76, 0);
-  }
+  border-color: var(--gold-primary);
+  transition: border-color 350ms ease;
 }
 
 /* ---------- RESPONSIVE ---------- */

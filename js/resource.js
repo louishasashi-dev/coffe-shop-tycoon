@@ -25,8 +25,8 @@ const RESOURCE_DEFINITIONS = [
     id: "electricity",
     name: "Listrik",
     icon: "⚡",
-    initialStock: 43200, // 1 jam gratis saat kedai baru dibuka
-    maxStock: 86400, // cap 24 jam
+    initialStock: 864000, // 10 hari gratis saat kedai baru dibuka
+    maxStock: 864000, // cap 10 hari
     warningThreshold: 600, // peringatan saat < 10 menit tersisa
     refillOptions: [
       { label: "1 Jam", seconds: 3600, costMultiplier: 90 },
@@ -38,8 +38,8 @@ const RESOURCE_DEFINITIONS = [
     id: "water",
     name: "Air",
     icon: "💧",
-    initialStock: 43200,
-    maxStock: 86400,
+    initialStock: 864000, // 10 hari
+    maxStock: 864000, // cap 10 hari
     warningThreshold: 600,
     refillOptions: [
       { label: "1 Jam", seconds: 3600, costMultiplier: 50 },
@@ -51,8 +51,8 @@ const RESOURCE_DEFINITIONS = [
     id: "coffeeBeans",
     name: "Biji Kopi",
     icon: "☕",
-    initialStock: 43200,
-    maxStock: 43200, // cap 12 jam
+    initialStock: 864000, // 10 hari
+    maxStock: 864000, // cap 10 hari
     warningThreshold: 300, // peringatan saat < 5 menit
     refillOptions: [
       { label: "30 Menit", seconds: 3600, costMultiplier: 20 },
@@ -64,8 +64,8 @@ const RESOURCE_DEFINITIONS = [
     id: "milk",
     name: "Susu",
     icon: "🥛",
-    initialStock: 43200,
-    maxStock: 43200,
+    initialStock: 864000, // 10 hari
+    maxStock: 864000, // cap 10 hari
     warningThreshold: 300,
     refillOptions: [
       { label: "30 Menit", seconds: 3600, costMultiplier: 20 },
@@ -382,16 +382,15 @@ const Resource = {
         : "resource-card__progress-bar--ok";
 
     const btnClass = isEmpty ? "btn--danger" : "btn--ghost";
-    const btnLabel = isEmpty ? "⚠️ Isi Sekarang!" : "Isi Ulang";
+    const btnLabel = isEmpty ? "Isi sekarang" : "Isi ulang";
 
     return `
       <div class="resource-card card ${statusClass}">
         <div class="resource-card__header">
-          <span class="resource-card__icon" aria-hidden="true">${definition.icon}</span>
           <div>
             <p class="resource-card__name">${definition.name}</p>
             <p class="resource-card__time ${isEmpty ? "resource-card__time--empty" : ""}">
-              ${isEmpty ? "HABIS" : Utils.formatDuration(stock) + " tersisa"}
+              ${isEmpty ? "Habis" : Utils.formatDuration(stock) + " tersisa"}
             </p>
           </div>
         </div>

@@ -628,10 +628,11 @@ const UPGRADE_DEFINITIONS = [
     category: "business",
     name: "Sponsored",
     icon: "💵",
-    basePrice: 1000,
-    priceMultiplier: 1.5,
-    maxLevel: 15,
-    incomePerLevel: 50000000000,
+    basePrice: 2000000,
+    priceMultiplier: 1.42,
+    maxLevel: 20,
+    incomePerLevel: 18000,
+    requires: { id: "coffeeEmpire", level: 5 },
   },
 ];
 
@@ -784,7 +785,84 @@ const Shop = {
     return { success: true, definition, newLevel: currentLevel + 1 };
   },
 
+  buyAllInUpgrade(state, id) {
+    const definition = this.getDefinitionById(id);
+    if (!definition) return { success: false, reason: "not_found" };
+    if (!this.isUnlocked(state, definition))
+      return { success: false, reason: "locked" };
+
+    let levelsBought = 0;
+    let totalSpent = 0;
+
+    while (true) {
+      const currentLevel = this.getUpgradeLevel(state, id);
+      if (this.isMaxed(definition, currentLevel)) break;
+
+      const price = this.calculatePrice(definition, currentLevel);
+      if (!Wallet.canAfford(price)) break;
+
+      Wallet.spend(price);
+      state.upgrades[id] = currentLevel + 1;
+      totalSpent += price;
+      levelsBought += 1;
+    }
+
+    if (levelsBought === 0) {
+      const currentLevel = this.getUpgradeLevel(state, id);
+      if (this.isMaxed(definition, currentLevel)) {
+        return { success: false, reason: "maxed" };
+      }
+      return { success: false, reason: "insufficient_funds" };
+    }
+
+    state.totalUpgrades += levelsBought;
+    state.totalUpgradesPurchased += levelsBought;
+    state.incomePerSecond = this.calculateTotalIncomePerSecond(state);
+    state.employees = this.calculateTotalEmployees(state);
+    state.shopLevel = this.calculateShopLevel(state);
+
+    return {
+      success: true,
+      definition,
+      levelsBought,
+      totalSpent,
+      newLevel: this.getUpgradeLevel(state, id),
+    };
+  },
+
   handleBuyClick(event) {
+    const allInButton = event.target.closest("[data-upgrade-allin-id]");
+    if (allInButton) {
+      if (allInButton.disabled) return;
+      const id = allInButton.dataset.upgradeAllinId;
+      const result = this.buyAllInUpgrade(Game.state, id);
+
+      if (!result.success) {
+        if (result.reason === "insufficient_funds") {
+          UI.showToast(
+            "Saldo Wallet tidak cukup untuk membeli upgrade ini.",
+            "danger",
+          );
+        }
+        return;
+      }
+
+      UI.showToast(
+        `${result.definition.name} +${result.levelsBought} level (Lv ${result.newLevel}).`,
+        "success",
+      );
+      Dashboard.render(Game.state);
+
+      const card = allInButton.closest(".upgrade-card");
+      if (card) card.classList.add("upgrade-card--success-flash");
+
+      setTimeout(() => {
+        this.render(Game.state);
+        Storage.saveShopState(Game.activeShopId, Game.state);
+      }, BUY_SUCCESS_ANIMATION_MS);
+      return;
+    }
+
     const button = event.target.closest("[data-upgrade-id]");
     if (!button || button.disabled) return;
 
@@ -841,10 +919,9 @@ const Shop = {
       return `
         <div class="upgrade-card upgrade-card--locked card">
           <div class="upgrade-card__header">
-            <span class="upgrade-card__icon">🔒</span>
-            <div>
+            <div class="upgrade-card__title-row">
               <p class="upgrade-card__name">${definition.name}</p>
-              <p class="upgrade-card__level text-muted">Terkunci</p>
+              <span class="upgrade-card__level">Terkunci</span>
             </div>
           </div>
           <p class="upgrade-card__requirement">
@@ -863,10 +940,9 @@ const Shop = {
     return `
       <div class="upgrade-card card ${maxed ? "upgrade-card--maxed" : ""}">
         <div class="upgrade-card__header">
-          <span class="upgrade-card__icon">${definition.icon}</span>
-          <div>
+          <div class="upgrade-card__title-row">
             <p class="upgrade-card__name">${definition.name}</p>
-            <p class="upgrade-card__level">Level ${level} / ${definition.maxLevel}</p>
+            <p class="upgrade-card__level">${level}/${definition.maxLevel}</p>
           </div>
         </div>
 
@@ -876,14 +952,28 @@ const Shop = {
 
         <p class="upgrade-card__income">+${Utils.formatMoney(definition.incomePerLevel)} / detik per level</p>
 
-        <button
-          class="btn btn--primary upgrade-card__buy-btn"
-          type="button"
-          data-upgrade-id="${definition.id}"
-          ${maxed || !affordable ? "disabled" : ""}
-        >
-          ${maxed ? "⭐ MAX" : Utils.formatMoney(price)}
-        </button>
+        <div class="upgrade-card__actions">
+          <button
+            class="btn btn--primary upgrade-card__buy-btn"
+            type="button"
+            data-upgrade-id="${definition.id}"
+            ${maxed || !affordable ? "disabled" : ""}
+          >
+            ${maxed ? "MAX" : Utils.formatMoney(price)}
+          </button>
+          ${
+            maxed
+              ? ""
+              : `<button
+                  class="btn btn--ghost upgrade-card__allin-btn"
+                  type="button"
+                  data-upgrade-allin-id="${definition.id}"
+                  ${!affordable ? "disabled" : ""}
+                >
+                  All-in up
+                </button>`
+          }
+        </div>
       </div>
     `;
   },
@@ -893,7 +983,10 @@ const Shop = {
       const button = document.querySelector(
         `[data-upgrade-id="${definition.id}"]`,
       );
-      if (!button) return;
+      const allInButton = document.querySelector(
+        `[data-upgrade-allin-id="${definition.id}"]`,
+      );
+      if (!button && !allInButton) return;
 
       const level = this.getUpgradeLevel(state, definition.id);
       if (
@@ -902,9 +995,11 @@ const Shop = {
       )
         return;
 
-      button.disabled = !Wallet.canAfford(
+      const canAfford = Wallet.canAfford(
         this.calculatePrice(definition, level),
       );
+      if (button) button.disabled = !canAfford;
+      if (allInButton) allInButton.disabled = !canAfford;
     });
   },
 };

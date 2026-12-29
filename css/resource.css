@@ -1,26 +1,19 @@
 /* =========================================================
    RESOURCE.CSS
-   Hanya berisi style untuk panel Bahan Baku di Dashboard:
-   banner "produksi berhenti", grid resource, dan kartu
-   setiap bahan baku (Listrik, Air, Biji Kopi, Susu).
+   Panel Bahan Baku di Dashboard.
    ========================================================= */
-
-/* ---------- PANEL BAHAN BAKU (WRAPPER) ---------- */
-.resource-panel {
-  /* Card dasar sudah dari global.css, di sini hanya layout internal */
-}
 
 .resource-panel__header {
   margin-bottom: var(--space-4);
 }
 
 .resource-panel__title {
-  font-size: 1.05rem;
+  font-size: 16px;
   margin-bottom: var(--space-1);
 }
 
 .resource-panel__subtitle {
-  font-size: 0.82rem;
+  font-size: 13px;
 }
 
 /* ---------- BANNER: PRODUKSI BERHENTI ---------- */
@@ -29,47 +22,35 @@
   align-items: flex-start;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
-  background-color: rgba(192, 57, 43, 0.08);
-  border: 1px solid rgba(192, 57, 43, 0.3);
+  background-color: rgba(224, 108, 92, 0.1);
+  border: 1px solid rgba(224, 108, 92, 0.35);
   border-radius: var(--radius-sm);
   margin-bottom: var(--space-4);
-  animation: haltedPulse 2s ease-in-out infinite;
 }
 
 .halted-banner__icon {
-  font-size: 1.3rem;
-  flex-shrink: 0;
+  color: var(--color-danger);
+  margin-top: 2px;
 }
 
 .halted-banner__text {
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 500;
   color: var(--color-danger);
   line-height: 1.4;
 }
 
 .halted-banner__resources {
   display: block;
-  font-size: 0.82rem;
-  font-weight: 400;
-  color: var(--color-text-muted);
-  margin-top: 2px;
-}
-
-@keyframes haltedPulse {
-  0%,
-  100% {
-    border-color: rgba(192, 57, 43, 0.3);
-  }
-  50% {
-    border-color: rgba(192, 57, 43, 0.7);
-  }
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: var(--space-1);
 }
 
 /* ---------- GRID KARTU RESOURCE ---------- */
 .resource-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   gap: var(--space-3);
 }
 
@@ -79,33 +60,17 @@
   flex-direction: column;
   gap: var(--space-3);
   padding: var(--space-4);
-  /* Override hover lift dari .card karena kartu ini sudah padat konten */
-  transition: border-color var(--transition-base);
+  background-color: var(--surface-page);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition-fast);
 }
 
-/* Status: stok menipis (peringatan) */
 .resource-card--warning {
-  border-color: var(--color-caramel);
+  border-color: var(--gold-dark);
 }
 
-.resource-card--warning:hover {
-  border-color: var(--color-latte);
-}
-
-/* Status: stok habis (bahaya) */
 .resource-card--empty {
   border-color: var(--color-danger);
-  animation: emptyCardPulse 1.8s ease-in-out infinite;
-}
-
-@keyframes emptyCardPulse {
-  0%,
-  100% {
-    border-color: rgba(192, 57, 43, 0.4);
-  }
-  50% {
-    border-color: rgba(192, 57, 43, 1);
-  }
 }
 
 /* ---------- ISI KARTU RESOURCE ---------- */
@@ -116,50 +81,49 @@
 }
 
 .resource-card__icon {
-  font-size: 1.5rem;
+  font-size: 20px;
   flex-shrink: 0;
 }
 
 .resource-card__name {
-  font-weight: 700;
-  font-size: 0.92rem;
-  color: var(--color-espresso);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--text-primary);
 }
 
 .resource-card__time {
-  font-size: 0.78rem;
-  color: var(--color-text-muted);
+  font-size: 12px;
+  color: var(--text-muted);
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
 .resource-card__time--empty {
   color: var(--color-danger);
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  font-weight: 500;
 }
 
 /* ---------- PROGRESS BAR ---------- */
 .resource-card__progress {
   width: 100%;
   height: 6px;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-border);
+  border-radius: 4px;
+  background-color: var(--surface-subtle);
   overflow: hidden;
 }
 
 .resource-card__progress-bar {
   height: 100%;
-  border-radius: var(--radius-sm);
-  transition: width 1s linear; /* smooth setiap detik berkurang */
+  border-radius: 4px;
+  transition: width 1s linear;
 }
 
 .resource-card__progress-bar--ok {
-  background-image: linear-gradient(90deg, var(--color-success), #7cb87b);
+  background-color: var(--accent-green);
 }
 
 .resource-card__progress-bar--warning {
-  background-image: linear-gradient(90deg, var(--color-caramel), #e8c06d);
+  background-color: var(--gold-primary);
 }
 
 .resource-card__progress-bar--empty {
@@ -170,20 +134,20 @@
 /* ---------- TOMBOL ISI ULANG ---------- */
 .resource-card__restock-btn {
   width: 100%;
-  font-size: 0.88rem;
+  font-size: 13px;
+  min-height: 36px;
   padding: var(--space-2) var(--space-3);
 }
 
-/* Harga dalam modal isi ulang */
 .resource-option__price {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 0.88rem;
+  font-size: 13px;
 }
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 480px) {
   .resource-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
   }
 }

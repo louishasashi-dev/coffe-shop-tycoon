@@ -1,11 +1,7 @@
 /* =========================================================
    GLOBAL.CSS
-   Berisi: reset, variabel global, tipografi dasar, komponen
-   yang dipakai di seluruh halaman (button, card, scrollbar,
-   toast, modal, layout app-shell, text input, animasi umum).
-   Style yang KHUSUS untuk satu halaman/screen TIDAK boleh
-   ditaruh di sini (taruh di dashboard.css / shop.css /
-   settings.css / kedai.css / wallet.css).
+   Reset, design tokens (user palette), tipografi, komponen
+   umum, layout app-shell, dan responsif Desktop/Tablet/Mobile.
    ========================================================= */
 
 /* ---------- 1. RESET DASAR ---------- */
@@ -41,32 +37,99 @@ ul {
 
 /* ---------- 2. VARIABEL GLOBAL (DESIGN TOKENS) ---------- */
 :root {
-  /* -- Warna utama (tema Coffee Brown + Cream + Caramel) -- */
-  --color-espresso: #2c1810;
-  --color-coffee: #6b4423;
-  --color-coffee-light: #8c5a36;
-  --color-latte: #c8985f;
-  --color-caramel: #d4a24c;
+  /* Primary Colors */
+  --coffee-dark: #2b120d;
+  --coffee-brown: #4a2417;
+  --coffee-medium: #6b3520;
+  --coffee-light: #9b4f2c;
+  --coffee-caramel: #c8753d;
 
-  --color-cream: #f7f1e6;
-  --color-cream-soft: #fbf7ef;
-  --color-card: #fffdf9;
+  /* Gold Colors */
+  --gold-dark: #c47a16;
+  --gold-primary: #f5a623;
+  --gold-light: #ffd34e;
+  --gold-highlight: #ffe99a;
+
+  /* Cream Colors */
+  --cream-dark: #d9a779;
+  --cream-primary: #f5d7b0;
+  --cream-light: #fff0d8;
+  --cream-white: #fff8ec;
+
+  /* Wood Colors */
+  --wood-dark: #4b2115;
+  --wood-primary: #7b3d24;
+  --wood-medium: #a65a32;
+  --wood-light: #c77a45;
+
+  /* Background Colors */
+  --bg-primary: #1b100d;
+  --bg-secondary: #2b1812;
+  --bg-tertiary: #3d2419;
+  --bg-glass: rgba(43, 24, 18, 0.85);
+
+  /* Text Colors */
+  --text-primary: #2b120d;
+  --text-secondary: #5c3a2c;
+  --text-muted: #6e5648;
+  --text-dark: #2b120d;
+  --text-on-dark: #fff8ec;
+  --text-on-dark-muted: #c7a98f;
+  --text-gold-on-light: #8f5508;
+
+  /* Surfaces (putih bersih + aksen espresso gelap di sidebar) */
+  --surface-page: #f7f4f0;
+  --surface-card: #ffffff;
+  --surface-subtle: #f1ece6;
+  --surface-sidebar: #1b100d;
+  --surface-sidebar-elevated: #2b1812;
+
+  /* Accent Colors */
+  --accent-orange: #ff8c32;
+  --accent-yellow: #ffc928;
+  --accent-green: #3f6b12;
+  --accent-green-light: #3f6b12;
+
+  /* Borders & Shadows */
+  --border-primary: #e6ddd4;
+  --border-control: #a99484;
+  --border-gold: #e6a43b;
+  --border-light: #f5d7b0;
+
+  --shadow-coffee: rgba(20, 8, 4, 0.75);
+  --shadow-gold: rgba(245, 166, 35, 0.35);
+
+  /* Semantic aliases (kompatibilitas komponen) */
+  --color-espresso: var(--text-primary);
+  --color-coffee: var(--gold-primary);
+  --color-coffee-light: var(--gold-light);
+  --color-latte: var(--cream-dark);
+  --color-caramel: var(--gold-primary);
+
+  --color-cream: var(--surface-page);
+  --color-cream-soft: var(--surface-subtle);
+  --color-card: var(--surface-card);
   --color-white: #ffffff;
 
-  --color-success: #5b8c5a;
+  --color-success: var(--accent-green);
   --color-danger: #c0392b;
 
-  --color-text: #3a2a1d;
-  --color-text-muted: #8a7563;
-  --color-border: rgba(107, 68, 35, 0.12);
+  --color-text: var(--text-primary);
+  --color-text-muted: var(--text-muted);
+  --color-border: #e6ddd4;
 
   /* -- Tipografi -- */
-  --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --font-display:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
   --font-body:
-    -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  --font-mono:
+    ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", Menlo,
+    monospace;
 
-  /* -- Spacing scale -- */
+  /* -- Spacing scale (4px grid) -- */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -74,45 +137,33 @@ ul {
   --space-5: 24px;
   --space-6: 32px;
 
-  /* -- Radius & shadow -- */
+  /* -- Radius -- */
   --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 22px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
 
-  --shadow-sm: 0 2px 6px rgba(44, 24, 16, 0.06);
-  --shadow-md: 0 8px 24px rgba(44, 24, 16, 0.1);
-  --shadow-lg: 0 16px 40px rgba(44, 24, 16, 0.14);
+  /* -- Shadow (netral & tipis) -- */
+  --shadow-sm: 0 1px 2px rgba(20, 8, 4, 0.25);
+  --shadow-md: 0 4px 12px rgba(20, 8, 4, 0.35);
 
   /* -- Transisi -- */
-  --transition-fast: 0.15s ease;
-  --transition-base: 0.25s ease;
-  --transition-slow: 0.45s ease;
+  --transition-fast: 150ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-base: 220ms cubic-bezier(0.2, 0, 0, 1);
 
   /* -- Z-index -- */
   --z-modal: 100;
   --z-toast: 110;
 
-  /* -- Lebar sidebar (dipakai di layout app-shell) -- */
+  /* -- Lebar sidebar -- */
   --sidebar-width: 240px;
-}
-
-/* -- Tema gelap (diaktifkan via Settings) -- */
-[data-theme="dark"] {
-  --color-cream: #1e1812;
-  --color-cream-soft: #241c15;
-  --color-card: #2a221a;
-  --color-white: #2f261d;
-
-  --color-text: #f1e6d8;
-  --color-text-muted: #b3a18d;
-  --color-border: rgba(255, 235, 205, 0.08);
 }
 
 /* ---------- 3. TIPOGRAFI DASAR ---------- */
 body {
   font-family: var(--font-body);
-  color: var(--color-text);
-  background-color: var(--color-cream);
+  color: var(--text-primary);
+  background-color: var(--surface-page);
+  font-size: 14px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
@@ -121,14 +172,23 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  color: var(--color-espresso);
-  font-weight: 700;
+  color: var(--text-primary);
+  font-weight: 600;
+  line-height: 1.25;
 }
 
-/* ---------- 4. SCROLLBAR ---------- */
+/* ---------- 4. IKON GARIS ---------- */
+.icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: currentColor;
+}
+
+/* ---------- 5. SCROLLBAR ---------- */
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--color-latte) transparent;
+  scrollbar-color: var(--bg-tertiary) transparent;
 }
 
 *::-webkit-scrollbar {
@@ -141,168 +201,136 @@ h3 {
 }
 
 *::-webkit-scrollbar-thumb {
-  background-color: var(--color-latte);
+  background-color: var(--bg-tertiary);
   border-radius: var(--radius-sm);
 }
 
-*::-webkit-scrollbar-thumb:hover {
-  background-color: var(--color-coffee-light);
-}
-
-/* ---------- 5. KOMPONEN: CARD ---------- */
+/* ---------- 6. KOMPONEN: CARD ---------- */
 .card {
-  background-color: var(--color-card);
+  background-color: var(--surface-card);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
   padding: var(--space-5);
-  transition:
-    transform var(--transition-base),
-    box-shadow var(--transition-base);
 }
 
-.card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-}
-
-/* Glassmorphism ringan, dipakai pada elemen tertentu (mis. hero card) */
-.glass {
-  background: rgba(255, 255, 255, 0.55);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.45);
-}
-
-/* ---------- 6. KOMPONEN: BUTTON ---------- */
+/* ---------- 7. KOMPONEN: BUTTON ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  padding: var(--space-3) var(--space-5);
+  padding: var(--space-2) var(--space-4);
+  min-height: 40px;
   border-radius: var(--radius-sm);
-  font-weight: 600;
-  font-size: 0.95rem;
+  font-weight: 500;
+  font-size: 14px;
   transition:
-    transform var(--transition-fast),
-    box-shadow var(--transition-fast),
-    background-color var(--transition-fast);
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    opacity var(--transition-fast),
+    transform 80ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--gold-primary);
+  outline-offset: 2px;
 }
 
 .btn--primary {
-  background-color: var(--color-coffee);
-  color: var(--color-white);
-  box-shadow: var(--shadow-sm);
+  background-color: var(--gold-primary);
+  color: var(--text-dark);
 }
 
-.btn--primary:hover {
-  background-color: var(--color-coffee-light);
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-md);
-}
-
-.btn--primary:active {
-  transform: translateY(0);
+.btn--primary:hover:not(:disabled) {
+  background-color: var(--gold-light);
 }
 
 .btn--ghost {
   background-color: transparent;
-  color: var(--color-coffee);
-  border: 1px solid var(--color-border);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-control);
 }
 
-.btn--ghost:hover {
-  background-color: rgba(107, 68, 35, 0.06);
+.btn--ghost:hover:not(:disabled) {
+  background-color: var(--surface-subtle);
+  color: var(--text-primary);
 }
 
 .btn--danger {
-  background-color: var(--color-danger);
-  color: var(--color-white);
+  background-color: rgba(224, 108, 92, 0.14);
+  color: var(--color-danger);
+  border: 1px solid rgba(224, 108, 92, 0.35);
 }
 
-.btn--danger:hover {
-  filter: brightness(1.08);
+.btn--danger:hover:not(:disabled) {
+  background-color: rgba(224, 108, 92, 0.24);
 }
 
 .btn:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
-  transform: none !important;
 }
 
-/* ---------- 6B. KOMPONEN: TEXT INPUT ---------- */
+/* ---------- 8. KOMPONEN: TEXT INPUT ---------- */
 .text-input {
   width: 100%;
   padding: var(--space-3);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--border-control);
   border-radius: var(--radius-sm);
-  background-color: var(--color-cream-soft);
-  color: var(--color-text);
+  background-color: var(--surface-card);
+  color: var(--text-primary);
   font-family: var(--font-body);
-  font-size: 0.95rem;
+  font-size: 14px;
 }
 
 .text-input:focus {
-  outline: 2px solid var(--color-caramel);
+  outline: 2px solid var(--gold-primary);
   outline-offset: 2px;
 }
 
-/* ---------- 6C. ANIMASI UTILITAS: VALUE PULSE ---------- */
-/* Dipakai setiap kali sebuah angka (uang, saldo wallet, dll) berubah,
-   di berbagai halaman/widget berbeda -- karena itu ditaruh di global.css,
-   bukan dashboard.css, supaya bisa dipakai ulang oleh wallet.js dan
-   modul lain tanpa duplikasi style. Class ditambah/dilepas lewat
-   UI.pulseElement() di ui.js. */
+/* ---------- 9. UTILITAS: VALUE PULSE (dibuat tenang) ---------- */
 .value-pulse {
-  animation: valuePulse 0.4s ease;
+  color: var(--accent-green-light);
+  transition: color var(--transition-fast);
 }
 
-@keyframes valuePulse {
-  0% {
-    transform: scale(1);
-    color: var(--color-success);
-  }
-  50% {
-    transform: scale(1.06);
-    color: var(--color-success);
-  }
-  100% {
-    transform: scale(1);
-    color: var(--color-espresso);
-  }
-}
-
-/* ---------- 7. LAYOUT: APP SHELL ---------- */
+/* ---------- 10. LAYOUT: APP SHELL ---------- */
 .app-shell {
   display: grid;
   grid-template-columns: var(--sidebar-width) 1fr;
   min-height: 100vh;
+  background-color: var(--surface-page);
 }
 
 .sidebar {
-  background-color: var(--color-coffee);
-  background-image: linear-gradient(
-    180deg,
-    var(--color-coffee) 0%,
-    var(--color-espresso) 100%
-  );
-  color: var(--color-cream-soft);
-  padding: var(--space-5) var(--space-4);
+  background-color: var(--surface-sidebar);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-on-dark);
+  padding: var(--space-4);
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
 }
 
-/* Tombol ghost di dalam sidebar perlu warna khusus karena latar gelap,
-   berbeda dari .btn--ghost biasa yang didesain untuk latar terang. */
 .sidebar .btn--ghost {
-  color: var(--color-cream-soft);
-  border-color: rgba(255, 255, 255, 0.25);
+  color: var(--text-on-dark);
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
-.sidebar .btn--ghost:hover {
-  background-color: rgba(255, 255, 255, 0.08);
+.sidebar .btn--ghost:hover:not(:disabled) {
+  background-color: var(--surface-sidebar-elevated);
+  color: #ffffff;
+}
+
+.sidebar__top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
 }
 
 .main-content {
@@ -311,140 +339,112 @@ h3 {
   max-height: 100vh;
 }
 
-/* ---------- 8. BRAND LOGO + ANIMASI ASAP ---------- */
+/* ---------- 11. BRAND LOGO ---------- */
 .brand-logo {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  text-align: center;
   gap: var(--space-3);
   padding-bottom: var(--space-4);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.coffee-cup {
-  position: relative;
-  width: 42px;
-  height: 32px;
-  background-color: var(--color-caramel);
-  border-radius: 4px 4px 16px 16px;
+.brand-logo__img {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  flex-shrink: 0;
 }
 
-.coffee-cup__handle {
-  position: absolute;
-  top: 6px;
-  right: -11px;
-  width: 12px;
-  height: 14px;
-  border: 3px solid var(--color-caramel);
-  border-left: none;
-  border-radius: 0 10px 10px 0;
+.brand-logo__img--hero {
+  width: 112px;
+  height: 112px;
+  border-radius: var(--radius-md);
 }
 
-.steam {
-  position: absolute;
-  top: -10px;
-  width: 3px;
-  height: 10px;
-  background-color: rgba(255, 255, 255, 0.7);
-  border-radius: 2px;
-  opacity: 0;
-  animation: steamRise 2.4s ease-in-out infinite;
-}
-
-.steam--1 {
-  left: 9px;
-  animation-delay: 0s;
-}
-.steam--2 {
-  left: 19px;
-  animation-delay: 0.6s;
-}
-.steam--3 {
-  left: 29px;
-  animation-delay: 1.2s;
-}
-
-@keyframes steamRise {
-  0% {
-    transform: translateY(0) scaleX(1);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.8;
-  }
-  50% {
-    transform: translateY(-14px) scaleX(1.4);
-    opacity: 0.4;
-  }
-  100% {
-    transform: translateY(-26px) scaleX(1.8);
-    opacity: 0;
-  }
+.brand-text {
+  min-width: 0;
 }
 
 .brand-title {
-  font-size: 1.15rem;
-  color: var(--color-cream-soft);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-on-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .brand-subtitle {
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.65);
+  font-size: 12px;
+  color: var(--text-on-dark-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* ---------- 9. NAVIGASI TAB ---------- */
+/* ---------- 12. NAVIGASI TAB ---------- */
 .nav-tabs {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-1);
 }
 
 .nav-tab {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
+  height: 36px;
+  padding: 0 var(--space-3);
   border-radius: var(--radius-sm);
-  color: rgba(255, 255, 255, 0.75);
-  font-weight: 600;
+  color: var(--text-on-dark-muted);
+  font-size: 14px;
+  font-weight: 500;
   transition:
     background-color var(--transition-fast),
     color var(--transition-fast);
 }
 
 .nav-tab:hover {
-  background-color: rgba(255, 255, 255, 0.08);
-  color: var(--color-white);
+  background-color: var(--surface-sidebar-elevated);
+  color: #ffffff;
 }
 
 .nav-tab--active {
-  background-color: rgba(255, 255, 255, 0.14);
-  color: var(--color-white);
+  background-color: var(--surface-sidebar-elevated);
+  color: var(--gold-primary);
+  border: 1px solid rgba(245, 166, 35, 0.25);
 }
 
-.nav-tab__icon {
-  font-size: 1.05rem;
+.nav-tab:focus-visible {
+  outline: 2px solid var(--gold-primary);
+  outline-offset: 2px;
 }
 
-/* ---------- 9B. TOMBOL "GANTI KEDAI" ---------- */
+/* ---------- 13. TOMBOL "GANTI KEDAI" ---------- */
 .sidebar-switch-btn {
-  margin-top: auto; /* mendorong tombol ini ke bagian bawah sidebar */
   width: 100%;
+  justify-content: flex-start;
+  padding: 0 var(--space-3);
+  min-height: 36px;
+  font-size: 13px;
 }
 
-/* ---------- 10. PAGE VISIBILITY ---------- */
+/* ---------- 14. PAGE CONTAINER ---------- */
 .page {
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
-  animation: fadeIn var(--transition-slow);
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  animation: fadeIn 180ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
@@ -452,7 +452,7 @@ h3 {
   }
 }
 
-/* ---------- 11. TOAST ---------- */
+/* ---------- 15. TOAST ---------- */
 .toast-container {
   position: fixed;
   bottom: var(--space-5);
@@ -464,75 +464,124 @@ h3 {
 }
 
 .toast {
-  background-color: var(--color-espresso);
-  color: var(--color-cream-soft);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background-color: var(--surface-sidebar);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-md);
-  font-size: 0.9rem;
-  animation: toastIn var(--transition-base);
+  font-size: 13px;
+  font-weight: 500;
+  animation: toastIn var(--transition-fast);
 }
 
-.toast--success {
-  border-left: 4px solid var(--color-success);
+.toast::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--gold-primary);
+  flex-shrink: 0;
 }
-.toast--danger {
-  border-left: 4px solid var(--color-danger);
+
+.toast--success::before {
+  background-color: var(--accent-green-light);
+}
+
+.toast--danger::before {
+  background-color: #e06c5c;
 }
 
 .toast--leaving {
-  animation: toastOut 0.3s ease forwards;
+  animation: toastOut 200ms ease forwards;
 }
 
 @keyframes toastIn {
   from {
     opacity: 0;
-    transform: translateX(20px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
-    transform: translateX(0);
+    transform: translateY(0);
   }
 }
 
 @keyframes toastOut {
   from {
     opacity: 1;
-    transform: translateX(0);
+    transform: translateY(0);
   }
   to {
     opacity: 0;
-    transform: translateX(20px);
+    transform: translateY(8px);
   }
 }
 
-/* ---------- 12. MODAL ---------- */
+/* ---------- 16. MODAL ---------- */
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(44, 24, 16, 0.45);
+  background-color: rgba(20, 8, 4, 0.65);
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: var(--space-4);
   z-index: var(--z-modal);
+  animation: modalFadeIn 150ms ease;
 }
 
 .modal-content {
   max-width: 420px;
-  width: 90%;
+  width: 100%;
   text-align: center;
+  animation: modalPopIn 160ms cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* ---------- 13. UTILITAS ---------- */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ---------- 17. UTILITAS ---------- */
 .text-muted {
-  color: var(--color-text-muted);
+  color: var(--text-muted);
 }
 
 [hidden] {
   display: none !important;
 }
 
-/* ---------- 14. RESPONSIVE: MOBILE ---------- */
+/* ---------- 18. RESPONSIVE: TABLET (769px - 1024px) ---------- */
+@media (max-width: 1024px) and (min-width: 769px) {
+  :root {
+    --sidebar-width: 200px;
+  }
+
+  .main-content {
+    padding: var(--space-5);
+  }
+}
+
+/* ---------- 19. RESPONSIVE: MOBILE (<= 768px) ---------- */
 @media (max-width: 768px) {
   .app-shell {
     grid-template-columns: 1fr;
@@ -540,43 +589,75 @@ h3 {
   }
 
   .sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-3) var(--space-4);
+    gap: var(--space-3);
+  }
+
+  .sidebar__top {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-3);
-    padding: var(--space-3) var(--space-4);
+    gap: var(--space-2);
   }
 
   .brand-logo {
-    flex-direction: row;
     border-bottom: none;
     padding-bottom: 0;
-    text-align: left;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  .brand-logo__img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .brand-title {
+    font-size: 14px;
   }
 
   .brand-subtitle {
     display: none;
   }
 
-  .nav-tabs {
-    flex-direction: row;
-  }
-
-  .nav-tab__label {
-    display: none;
-  }
-
   .sidebar-switch-btn {
-    margin-top: 0;
     width: auto;
+    min-height: 36px;
+    padding: 0 var(--space-2);
+    flex-shrink: 0;
   }
 
   .sidebar-switch-btn__label {
     display: none;
   }
 
+  .nav-tabs {
+    flex-direction: row;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-1);
+  }
+
+  .nav-tab {
+    justify-content: center;
+    gap: var(--space-2);
+    padding: 0 var(--space-2);
+    font-size: 13px;
+  }
+
   .main-content {
     max-height: none;
     padding: var(--space-4);
+  }
+}
+
+@media (max-width: 420px) {
+  .brand-title {
+    display: none;
   }
 }

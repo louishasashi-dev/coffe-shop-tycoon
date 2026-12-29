@@ -1,78 +1,71 @@
 /* =========================================================
    WALLET.CSS
-   Hanya berisi style untuk elemen-elemen yang menampilkan
-   saldo Wallet (rekening bersama semua kedai):
-     - widget di sidebar (terlihat di semua tab game)
-     - banner di screen "Kedai Saya"
-   Tampilan hero saldo di Dashboard memakai class dari
-   dashboard.css (.dashboard-hero__amount), tidak diulang di sini.
+   Widget saldo di sidebar & banner di screen "Kedai Saya".
    ========================================================= */
 
-/* ---------- WIDGET SALDO DI SIDEBAR ---------- */
 .wallet-widget {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
-  background-color: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: var(--space-3);
+  background-color: var(--surface-sidebar-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--radius-sm);
 }
 
 .wallet-widget__icon {
-  font-size: 1.3rem;
+  color: var(--gold-primary);
 }
 
 .wallet-widget__label {
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+  color: var(--text-on-dark-muted);
 }
 
 .wallet-widget__amount {
   font-family: var(--font-mono);
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--color-cream-soft);
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- BANNER SALDO DI SCREEN "KEDAI SAYA" ---------- */
 .wallet-banner {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-2) var(--space-4);
-  background-color: var(--color-card);
+  background-color: var(--surface-card);
   border: 1px solid var(--color-border);
-  border-radius: 999px;
-  box-shadow: var(--shadow-sm);
-}
-
-.wallet-banner__icon {
-  font-size: 1.1rem;
+  border-radius: var(--radius-sm);
+  color: var(--gold-primary);
 }
 
 .wallet-banner__label {
-  font-size: 0.85rem;
-  color: var(--color-text-muted);
+  font-size: 13px;
+  color: var(--text-muted);
 }
 
 .wallet-banner__amount {
   font-family: var(--font-mono);
-  font-weight: 700;
-  color: var(--color-coffee);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- RESPONSIVE ---------- */
 @media (max-width: 768px) {
   .wallet-widget {
-    padding: var(--space-2) var(--space-3);
+    padding: var(--space-1) var(--space-2);
+    gap: var(--space-2);
+    margin-left: auto;
   }
 
   .wallet-widget__label {
     display: none;
+  }
+
+  .wallet-widget__amount {
+    font-size: 13px;
   }
 }
