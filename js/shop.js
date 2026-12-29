@@ -628,11 +628,11 @@ const UPGRADE_DEFINITIONS = [
     category: "business",
     name: "Sponsored",
     icon: "💵",
-    basePrice: 200,
+    basePrice: 1900000,
     priceMultiplier: 1.1,
-    maxLevel: 150,
-    incomePerLevel: 18000000000000,
-    requires: { id: "espressoMachine", level: 5 },
+    maxLevel: 150000000,
+    incomePerLevel: 16000,
+    requires: { id: "coffeeEmpire", level: 20 },
   },
 ];
 
